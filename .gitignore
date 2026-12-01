@@ -1,0 +1,15 @@
+target/
+.idea/
+.github/modernize/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+coverage/
