@@ -5,8 +5,9 @@ import com.example.wallet.model.DepositRequest;
 import com.example.wallet.model.TransferRequest;
 import com.example.wallet.model.TransferResult;
 import com.example.wallet.service.WalletService;
-import java.util.UUID;
 import jakarta.validation.Valid;
+import java.util.Map;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,6 +22,11 @@ public class WalletController {
 
     public WalletController(WalletService wallet) {
         this.wallet = wallet;
+    }
+
+    @GetMapping({"/", "/health"})
+    public Map<String, String> status() {
+        return Map.of("service", "Wallet API", "status", "UP");
     }
 
     @PostMapping("/accounts")
